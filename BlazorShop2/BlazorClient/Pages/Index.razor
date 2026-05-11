@@ -1,0 +1,140 @@
+@page "/"
+@inject HttpClient Http
+
+<h3>Товары</h3>
+
+@if (products == null)
+{
+    <p>Загрузка...</p>
+}
+else
+{
+    <button class="btn-primary" @onclick="ShowAdd">Добавить товар</button>
+
+    @if (showForm)
+    {
+        <div class="form-box">
+            <p><strong>@(editing.Id == 0 ? "Новый товар" : "Редактирование")</strong></p>
+
+            <div class="form-row">
+                <label>Название</label>
+                <input @bind="editing.Name" />
+            </div>
+            <div class="form-row">
+                <label>Описание</label>
+                <input @bind="editing.Description" />
+            </div>
+            <div class="form-row">
+                <label>Цена</label>
+                <input type="number" @bind="editing.Price" />
+            </div>
+            <div class="form-row">
+                <label>Остаток</label>
+                <input type="number" @bind="editing.Stock" />
+            </div>
+
+            @if (error != "")
+            {
+                <p class="error">@error</p>
+            }
+
+            <div class="form-actions">
+                <button class="btn-primary" @onclick="Save">Сохранить</button>
+                <button class="btn-cancel" @onclick="Cancel">Отмена</button>
+            </div>
+        </div>
+    }
+
+    @if (confirmId.HasValue)
+    {
+        <div class="confirm-box">
+            <p>Удалить товар "<strong>@confirmName</strong>"?</p>
+            <div>
+                <button class="btn-danger" @onclick="DoDelete">Да, удалить</button>
+                <button class="btn-cancel" @onclick="() => confirmId = null">Отмена</button>
+            </div>
+        </div>
+    }
+
+    @if (products.Count == 0)
+    {
+        <p>Товаров нет.</p>
+    }
+    else
+    {
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Название</th>
+                    <th>Описание</th>
+                    <th>Цена</th>
+                    <th>Остаток</th>
+                    <th>Действия</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in products)
+                {
+                    <tr>
+                        <td>@p.Id</td>
+                        <td>@p.Name</td>
+                        <td>@p.Description</td>
+                        <td>@p.Price</td>
+                        <td>@p.Stock</td>
+                        <td>
+                            <button class="btn-edit" @onclick="() => StartEdit(p)">Изменить</button>
+                            <button class="btn-danger" @onclick="() => AskDelete(p)">Удалить</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+
+@code {
+    List<Product>? products;
+    bool showForm = false;
+    Product editing = new();
+    string error = "";
+    int? confirmId;
+    string confirmName = "";
+
+    protected override async Task OnInitializedAsync() =>
+        products = await Http.GetFromJsonAsync<List<Product>>("api/products");
+
+    void ShowAdd() { editing = new(); error = ""; showForm = true; }
+
+    void StartEdit(Product p)
+    {
+        editing = new Product { Id = p.Id, Name = p.Name, Description = p.Description, Price = p.Price, Stock = p.Stock };
+        error = "";
+        showForm = true;
+    }
+
+    void Cancel() => showForm = false;
+
+    async Task Save()
+    {
+        if (string.IsNullOrWhiteSpace(editing.Name)) { error = "Введите название."; return; }
+
+        if (editing.Id == 0)
+            await Http.PostAsJsonAsync("api/products", editing);
+        else
+            await Http.PutAsJsonAsync($"api/products/{editing.Id}", editing);
+
+        products = await Http.GetFromJsonAsync<List<Product>>("api/products");
+        showForm = false;
+    }
+
+    void AskDelete(Product p) { confirmId = p.Id; confirmName = p.Name; }
+
+    async Task DoDelete()
+    {
+        if (confirmId.HasValue)
+            await Http.DeleteAsync($"api/products/{confirmId.Value}");
+        products = await Http.GetFromJsonAsync<List<Product>>("api/products");
+        confirmId = null;
+    }
+}

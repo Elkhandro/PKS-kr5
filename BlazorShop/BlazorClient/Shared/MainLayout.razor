@@ -1,0 +1,32 @@
+@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="page @(isDark ? "dark" : "light")">
+    <div class="header">
+        <span>Магазин товаров</span>
+        <button @onclick="ToggleTheme">@(isDark ? "Светлая тема" : "Тёмная тема")</button>
+    </div>
+    <div class="content">
+        @Body
+    </div>
+</div>
+
+@code {
+    bool isDark = false;
+
+    async Task ToggleTheme()
+    {
+        isDark = !isDark;
+        await JS.InvokeVoidAsync("localStorage.setItem", "theme", isDark ? "dark" : "light");
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var saved = await JS.InvokeAsync<string>("localStorage.getItem", "theme");
+            isDark = saved == "dark";
+            StateHasChanged();
+        }
+    }
+}

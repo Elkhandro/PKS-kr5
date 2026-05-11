@@ -1,0 +1,213 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+}
+
+/* Тема задаётся через MainLayout */
+.page {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.light {
+  --bg: #f4f4f4;
+  --text: #222;
+  --surface: #fff;
+  --border: #ccc;
+  --header-bg: #3a3a3a;
+  --header-text: #fff;
+  --btn-primary: #3a7bd5;
+  --btn-danger: #d9534f;
+  --btn-edit: #f0ad4e;
+  --btn-text: #fff;
+}
+
+.dark {
+  --bg: #1e1e1e;
+  --text: #ddd;
+  --surface: #2a2a2a;
+  --border: #444;
+  --header-bg: #111;
+  --header-text: #eee;
+  --btn-primary: #4a90d9;
+  --btn-danger: #c0392b;
+  --btn-edit: #d4891a;
+  --btn-text: #fff;
+}
+
+/* Шапка */
+.header {
+  background: var(--header-bg);
+  color: var(--header-text);
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.header span {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.header button {
+  background: transparent;
+  border: 1px solid var(--header-text);
+  color: var(--header-text);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.header button:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Контент */
+.content {
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+h3 {
+  margin-bottom: 1rem;
+}
+
+/* Кнопки */
+button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  color: var(--btn-text);
+}
+
+.btn-primary {
+  background: var(--btn-primary);
+}
+.btn-danger {
+  background: var(--btn-danger);
+}
+.btn-edit {
+  background: var(--btn-edit);
+}
+.btn-cancel {
+  background: #888;
+}
+
+button:hover {
+  opacity: 0.88;
+}
+
+/* Форма */
+.form-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+  max-width: 420px;
+}
+
+.form-box p {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  gap: 0.5rem;
+}
+
+.form-row label {
+  width: 90px;
+  font-size: 0.88rem;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.form-row input {
+  flex: 1;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 0.9rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.error {
+  color: #e74c3c;
+  font-size: 0.85rem;
+  margin-top: 0.4rem;
+}
+
+/* Диалог удаления */
+.confirm-box {
+  background: var(--surface);
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  padding: 1rem;
+  margin: 1rem 0;
+  max-width: 420px;
+}
+
+.confirm-box p {
+  margin-bottom: 0.75rem;
+}
+.confirm-box div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Таблица */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border-radius: 6px;
+  overflow: hidden;
+  margin-top: 1rem;
+}
+
+thead tr {
+  background: var(--header-bg);
+  color: var(--header-text);
+}
+th,
+td {
+  padding: 0.6rem 0.9rem;
+  text-align: left;
+  font-size: 0.9rem;
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+}
+tbody tr:last-child {
+  border-bottom: none;
+}
+tbody tr:hover {
+  background: rgba(128, 128, 128, 0.08);
+}
+
+td:last-child {
+  display: flex;
+  gap: 0.4rem;
+}
